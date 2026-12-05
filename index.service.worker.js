@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796436854|3898391';
+const CACHE_VERSION = '1796437132|3859990';
 /** @type {string} */
 const CACHE_PREFIX = 'Retro Video Game-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -20,11 +20,13 @@ const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.p
 const CACHEABLE_FILES = ["index.wasm","index.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
+/* arcade-auto-update */
 self.addEventListener('install', (event) => {
-	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHED_FILES)));
+	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHED_FILES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
+	event.waitUntil(self.clients.claim());
 	event.waitUntil(caches.keys().then(
 		function (keys) {
 			// Remove old caches.

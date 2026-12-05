@@ -94,7 +94,17 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Arcade">
-	</head>
+	<script>/* arcade-auto-update */
+if ('serviceWorker' in navigator) {
+	const hadController = !!navigator.serviceWorker.controller;
+	let reloaded = false;
+	navigator.serviceWorker.addEventListener('controllerchange', () => {
+		if (hadController && !reloaded) { reloaded = true; window.location.reload(); }
+	});
+	navigator.serviceWorker.getRegistration().then((r) => { if (r) r.update(); });
+}
+</script>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
